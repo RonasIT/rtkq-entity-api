@@ -23,6 +23,13 @@ export default [
   {
     ignores: ['**/node_modules', '**/dist', 'eslint.config.mjs'],
   },
+  {
+    settings: {
+      react: {
+        version: '19.3',
+      },
+    },
+  },
   ...compat.extends('plugin:react/recommended'),
   eslintConfigPrettier,
   {
@@ -54,10 +61,6 @@ export default [
     },
 
     settings: {
-      react: {
-        version: 'detect',
-      },
-
       'import/parsers': {
         '@typescript-eslint/parser': ['.ts', '.tsx'],
       },
@@ -78,7 +81,7 @@ export default [
         'warn',
         'single',
         {
-          allowTemplateLiterals: true,
+          allowTemplateLiterals: 'always',
         },
       ],
 
@@ -96,16 +99,7 @@ export default [
         },
       ],
 
-      '@stylistic/function-call-argument-newline': ['warn', 'consistent'],
-      '@stylistic/function-paren-newline': ['warn', 'consistent'],
-      '@stylistic/array-element-newline': ['warn', 'consistent'],
-
-      '@stylistic/array-bracket-newline': [
-        'warn',
-        {
-          multiline: true,
-        },
-      ],
+      '@stylistic/list-style': 'warn',
 
       '@stylistic/padding-line-between-statements': [
         'warn',
